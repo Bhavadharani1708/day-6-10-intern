@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <ul>
+            <li>Machines</li>
+            <li>Add Machine</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main Section -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1>Dashboard</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+        <h2>Machine records</h2>
+        <table border="1"
+        id="machineTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Temperature</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+    </tbody>
+    </table>
+        </div>
+
+    </div>
+
+</div>
+<script>
+const tableBody = document.getElementById("tableBody");
+
+let machines = JSON.parse(localStorage.getItem("machines")) || [];
+
+function getStatusClass(status) {
+    if (status === "Running") return "running";
+    if (status === "Maintenance") return "maintenance";
+    if (status === "Stopped") return "stopped";
+    return "";
+}
+
+function displayTable() {
+    tableBody.innerHTML = "";
+    if(machines.length==0){
+        tableBody.innerHTML=`
+        <tr>
+            <td colspan="5">No machines added yet</td>
+            </tr>
+            `;
+            return;
+    }
+
+    machines.forEach((m, index) => {
+        let row = `
+            <tr>
+                <td>${m.name}</td>
+                <td>${m.location}</td>
+                <td><span class="${getStatusClass(m.status)}">${m.status}</span></td>
+                <td>${m.temp}°C</td>
+                <td><button onclick="deleteMachine(${index})">Delete</button></td>
+            </tr>
+        `;
+        tableBody.innerHTML += row;
+    });
+}
+
+function deleteMachine(index) {
+    machines.splice(index, 1);
+    localStorage.setItem("machines", JSON.stringify(machines));
+    displayTable();
+}
+
+displayTable();
+</script>
+</body>
+</html>

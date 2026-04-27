@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <ul>
+            <li><a href="index.html">Machines</a></li>
+            <li><a href="add-machine.html">Add Machine</a></li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <h1>Add Machine</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <h2>Add Machine</h2>
+
+            <form id="machineForm">
+                <input type="text" id="name" placeholder="Machine Name" required><br><br>
+
+                <input type="text" id="location" placeholder="Location" required><br><br>
+
+                <select id="status">
+                    <option value="Running">Running</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Stopped">Stopped</option>
+                </select><br><br>
+
+                <input type="number" id="temp" placeholder="Temperature" required><br><br>
+
+                <button type="submit">Add Machine</button>
+            </form>
+
+            <h3>Machine List</h3>
+            <ul id="machineList"></ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("machineForm");
+const list = document.getElementById("machineList");
+
+let machines = JSON.parse(localStorage.getItem("machines")) || [];
+
+function displayMachines() {
+    list.innerHTML = "";
+    machines.forEach(m => {
+        let li = document.createElement("li");
+        li.textContent = `${m.name} | ${m.location} | ${m.status} | ${m.temp}°C`;
+        list.appendChild(li);
+    });
+}
+
+displayMachines();
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name= document.getElementById("name").value;
+    const location=document.getElementById("location").value;
+    const temp=document.getElementById("temp").value;
+    if(name === ""||location === ""||temp === ""){
+        alert("please fill all fields!");
+        return;
+    }
+
+    const machine = {
+        name: document.getElementById("name").value,
+        location: document.getElementById("location").value,
+        status: document.getElementById("status").value,
+        temp: document.getElementById("temp").value
+    };
+
+    machines.push(machine);
+    localStorage.setItem("machines", JSON.stringify(machines));
+
+    displayMachines();
+    form.reset();
+});
+</script>
+
+</body>
+</html>
